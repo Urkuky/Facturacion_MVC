@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+ <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <!-- Diagram content (shape and connector positions) -->
+    <edmx:Diagrams>
+      <Diagram DiagramId="d5861383f92f4b2da01a3d5a177e5d50" Name="Diagram1">
+        <EntityTypeShape EntityType="ModelDBFACTURAS.sysdiagrams" Width="1.5" PointX="7.75" PointY="8.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelDBFACTURAS.TBLCATEGORIA_PROD" Width="1.5" PointX="3" PointY="14.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelDBFACTURAS.TBLCLIENTES" Width="1.5" PointX="3" PointY="0.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelDBFACTURAS.TBLDETALLE_FACTURA" Width="1.5" PointX="7.5" PointY="5.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelDBFACTURAS.TBLEMPLEADO" Width="1.5" PointX="3" PointY="4.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelDBFACTURAS.TBLESTADO_FACTURA" Width="1.5" PointX="3" PointY="9.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelDBFACTURAS.TBLFACTURA" Width="1.5" PointX="5.25" PointY="4.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelDBFACTURAS.TBLPRODUCTO" Width="1.5" PointX="5.25" PointY="13.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelDBFACTURAS.TBLROLES" Width="1.5" PointX="0.75" PointY="5.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelDBFACTURAS.TBLSEGURIDAD" Width="1.5" PointX="5.25" PointY="9.625" IsExpanded="true" />
+        <AssociationConnector Association="ModelDBFACTURAS.FK__TBLPRODUC__IdCat__440B1D61" ManuallyRouted="false" />
+        <AssociationConnector Association="ModelDBFACTURAS.FK_TBLFACTURA_TBLCLIENTES" ManuallyRouted="false" />
+        <AssociationConnector Association="ModelDBFACTURAS.FK_TBLDETALLE_FACTURA_TBLFACTURA" ManuallyRouted="false" />
+        <AssociationConnector Association="ModelDBFACTURAS.FK_TBLDETALLE_FACTURA_TBLPRODUCTO" ManuallyRouted="false" />
+        <AssociationConnector Association="ModelDBFACTURAS.FK_TBLEMPLEADO_TBLROLES" ManuallyRouted="false" />
+        <AssociationConnector Association="ModelDBFACTURAS.FK_TBLFACTURA_TBLEMPLEADO" ManuallyRouted="false" />
+        <AssociationConnector Association="ModelDBFACTURAS.FK_TBLSEGURIDAD_TBLEMPLEADO" ManuallyRouted="false" />
+        <AssociationConnector Association="ModelDBFACTURAS.FK_TBLFACTURA_TBLESTADO_FACTURA" ManuallyRouted="false" />
+      </Diagram>
+    </edmx:Diagrams>
+  </edmx:Designer>
+</edmx:Edmx>

@@ -1,0 +1,36 @@
+﻿@model Facturacion_MVC.Models.TBLCLIENTES
+@{
+    ViewBag.Title = "Editar Cliente";
+    Layout = "~/Views/Shared/_LayoutFacturacion.cshtml";
+}
+<h2 class="mb-4">Editar Cliente</h2>
+@using (Html.BeginForm("Editar", "Clientes", FormMethod.Post))
+{
+    @Html.AntiForgeryToken()
+    @Html.HiddenFor(m => m.IdCliente)
+
+    <div class="mb-3">
+        @Html.LabelFor(m => m.StrNombre, new { @class = "form-label" })
+        @Html.TextBoxFor(m => m.StrNombre, new { @class = "form-control" })
+    </div>
+    <div class="mb-3">
+        @Html.LabelFor(m => m.NumDocumento, new { @class = "form-label" })
+        @Html.TextBoxFor(m => m.NumDocumento, new { @class = "form-control", type = "number" })
+    </div>
+    <div class="mb-3">
+        @Html.LabelFor(m => m.StrDireccion, new { @class = "form-label" })
+        @Html.TextBoxFor(m => m.StrDireccion, new { @class = "form-control" })
+    </div>
+    <div class="mb-3">
+        @Html.LabelFor(m => m.StrTelefono, new { @class = "form-label" })
+        @Html.TextBoxFor(m => m.StrTelefono, new { @class = "form-control" })
+    </div>
+    <div class="mb-3">
+        @Html.LabelFor(m => m.StrEmail, new { @class = "form-label" })
+        @Html.TextBoxFor(m => m.StrEmail, new { @class = "form-control", type = "email" })
+    </div>
+
+    <button type="submit" class="btn btn-success">Guardar cambios</button>
+    <a href="~/Clientes/Index" class="btn btn-secondary">Retornar</a>
+}
+

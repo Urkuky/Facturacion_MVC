@@ -1,0 +1,41 @@
+﻿@using Facturacion_MVC.Models
+@model IEnumerable<TBLEMPLEADO>
+
+    @{
+        ViewBag.Title = "Index";
+        Layout = "~/Views/Shared/_LayoutFacturacion.cshtml";
+    }
+
+    <h2>Administracion Empleados</h2>
+    <div class="mb-3">
+        <a href="~/TBLempleado/Nuevo" class="btn btn-primary">+Nuevo</a>
+    </div>
+
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Nombre</th>
+                <th>Documento</th>
+                <th>Telefono</th>
+                <th>Correo</th>
+                <th>Rol</th>
+                <th>Acciones</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>@item.strNombre</td>
+                    <td>@item.NumDocumento</td>
+                    <td>@item.StrTelefono</td>
+                    <td>@item.StrEmail</td>
+                    <td>@item.TBLROLES.StrDescripcion</td>
+                    <td>
+                        <a href="~/TBLempleado/Editar/@item.IdEmpleado" class="btn btn-info">Editar</a>
+                        <a href="~/TBLempleado/Borrar/@item.IdEmpleado" class="btn btn-danger">Borrar</a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>

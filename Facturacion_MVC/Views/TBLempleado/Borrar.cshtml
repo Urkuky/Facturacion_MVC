@@ -1,0 +1,39 @@
+﻿@model Facturacion_MVC.Models.TBLEMPLEADO
+
+@{
+    ViewBag.Title = "Borrar Empleado";
+    Layout = "~/Views/Shared/_LayoutFacturacion.cshtml";
+}
+
+<h2 class="mb-4">Borrar Empleado</h2>
+
+<div class="alert alert-warning">
+    ¿Estás seguro de eliminar este empleado?
+</div>
+
+<dl class="row">
+    <dt class="col-sm-3">Nombre</dt>
+    <dd class="col-sm-9">@Model.strNombre</dd>
+
+    <dt class="col-sm-3">Documento</dt>
+    <dd class="col-sm-9">@Model.NumDocumento</dd>
+
+    <dt class="col-sm-3">Teléfono</dt>
+    <dd class="col-sm-9">@Model.StrTelefono</dd>
+
+    <dt class="col-sm-3">Correo</dt>
+    <dd class="col-sm-9">@Model.StrEmail</dd>
+
+    <dt class="col-sm-3">Rol</dt>
+    <dd class="col-sm-9">@Model.TBLROLES.StrDescripcion</dd>
+</dl>
+
+@using (Html.BeginForm("Borrar", "TBLempleado", FormMethod.Post))
+{
+    @Html.AntiForgeryToken()
+    @Html.HiddenFor(m => m.IdEmpleado)
+
+    <button type="submit" class="btn btn-danger">Confirmar borrado</button>
+    <a href="~/TBLempleado/Index" class="btn btn-secondary">Cancelar</a>
+}
+

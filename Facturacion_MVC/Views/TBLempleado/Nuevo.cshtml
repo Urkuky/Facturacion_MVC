@@ -1,0 +1,73 @@
+﻿@model Facturacion_MVC.Models.TBLEMPLEADO
+@{
+    ViewBag.Title = "Nuevo";
+    Layout = "~/Views/Shared/_LayoutFacturacion.cshtml";
+}
+
+<h2 class="mb-4">Ingreso de Datos Empleado</h2>
+
+@using (Html.BeginForm("Nuevo", "TBLempleado", FormMethod.Post))
+{
+    <div class="mb-1">
+        @Html.LabelFor(d => d.strNombre, new { @class = "form-label" })
+        @Html.TextBoxFor(d => d.strNombre, new { @class = "form-control" })
+    </div>
+
+    <div class="mb-1">
+        @Html.LabelFor(d => d.NumDocumento, new { @class = "form-label" })
+        @Html.TextBoxFor(d => d.NumDocumento, new { @class = "form-control" })
+    </div>
+
+    <div class="mb-1">
+        @Html.LabelFor(d => d.StrDireccion, new { @class = "form-label" })
+        @Html.TextBoxFor(d => d.StrDireccion, new { @class = "form-control" })
+    </div>
+
+    <div class="mb-1">
+        @Html.LabelFor(d => d.StrTelefono, new { @class = "form-label" })
+        @Html.TextBoxFor(d => d.StrTelefono, new { @class = "form-control" })
+    </div>
+
+    <div class="mb-1">
+        @Html.LabelFor(d => d.StrEmail, new { @class = "form-label" })
+        @Html.TextBoxFor(d => d.StrEmail, new { @class = "form-control" })
+    </div>
+
+    <div class="mb-1">
+        @Html.Label("IdRolEmpleado", "Rol del Empleado", new { @class = "form-label" })
+        @Html.DropDownList("IdRolEmpleado", null, "-- Seleccione un rol --", new { @class = "form-control" })
+    </div>
+
+    <div class="mb-1">
+        @Html.LabelFor(d => d.DtmIngreso, new { @class = "form-label" })
+        @Html.TextBoxFor(d => d.DtmIngreso, new { @class = "form-control datepicker" })
+    </div>
+
+    <div class="mb-1">
+        @Html.LabelFor(d => d.DtmRetiro, new { @class = "form-label" })
+        @Html.TextBoxFor(d => d.DtmRetiro, new { @class = "form-control datepicker" })
+    </div>
+
+    <div class="mb-1">
+        @Html.LabelFor(d => d.strDatosAdicionales, new { @class = "form-label" })
+        @Html.TextAreaFor(d => d.strDatosAdicionales, new { @class = "form-control", rows = 3 })
+    </div>
+
+    <button type="submit" class="btn btn-success">Guardar</button>
+    <a href="/TBLempleado" class="btn btn-danger">Retornar</a>
+
+    <link rel="stylesheet" href="https://code.jquery.com/ui/1.13.2/themes/base/jquery-ui.css">
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://code.jquery.com/ui/1.13.2/jquery-ui.js"></script>
+
+    
+}
+
+
+
+
+
+
+
+
+

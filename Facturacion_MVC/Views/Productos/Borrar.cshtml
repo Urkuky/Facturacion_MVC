@@ -1,0 +1,40 @@
+﻿
+@model Facturacion_MVC.Models.TBLPRODUCTO
+
+@{
+    ViewBag.Title = "Borrar Producto";
+    Layout = "~/Views/Shared/_LayoutFacturacion.cshtml";
+}
+
+<h2 class="mb-4">Borrar Producto</h2>
+
+<div class="alert alert-warning">
+    ¿Estás seguro de eliminar este producto?
+</div>
+
+<dl class="row">
+    <dt class="col-sm-3">Nombre</dt>
+    <dd class="col-sm-9">@Model.StrNombre</dd>
+
+    <dt class="col-sm-3">Código</dt>
+    <dd class="col-sm-9">@Model.StrCodigo</dd>
+
+    <dt class="col-sm-3">Precio Venta</dt>
+    <dd class="col-sm-9">@Model.NumPrecioVenta</dd>
+
+    <dt class="col-sm-3">Stock</dt>
+    <dd class="col-sm-9">@Model.NumStock</dd>
+
+    <dt class="col-sm-3">Categoría</dt>
+    <dd class="col-sm-9">@Model.TBLCATEGORIA_PROD.StrDescripcion</dd> 
+</dl>
+
+@using (Html.BeginForm("Borrar", "Productos", FormMethod.Post))
+{
+    @Html.AntiForgeryToken()
+    @Html.HiddenFor(m => m.IdProducto)
+
+    <button type="submit" class="btn btn-danger">Confirmar borrado</button>
+    <a href="~/Productos/Index" class="btn btn-secondary">Cancelar</a>
+}
+

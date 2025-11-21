@@ -1,0 +1,44 @@
+﻿
+@model IEnumerable<Facturacion_MVC.Models.TBLPRODUCTO>
+
+@{
+    ViewBag.Title = "Productos";
+    Layout = "~/Views/Shared/_LayoutFacturacion.cshtml";
+}
+
+<h2 class="mb-3">Administración de Productos</h2>
+
+<div class="mb-3">
+    <a href="~/Productos/Nuevo" class="btn btn-primary">+ Nuevo</a>
+</div>
+
+<table class="table table-striped table-hover">
+    <thead class="table-dark">
+        <tr>
+            <th>Nombre</th>
+            <th>Código</th>
+            <th>Precio Compra</th>
+            <th>Precio Venta</th>
+            <th>Stock</th>
+            <th>Categoría</th>
+            <th style="width: 180px;">Acciones</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var p in Model)
+        {
+            <tr>
+                <td>@p.StrNombre</td>
+                <td>@p.StrCodigo</td>
+                <td>@p.NumPrecioCompra</td>
+                <td>@p.NumPrecioVenta</td>
+                <td>@p.NumStock</td>
+                <td>@p.TBLCATEGORIA_PROD.StrDescripcion</td> <!-- ✅ nombre de la categoría -->
+                <td>
+                    <a href="~/Productos/Editar/@p.IdProducto" class="btn btn-info btn-sm">Editar</a>
+                    <a href="~/Productos/Borrar/@p.IdProducto" class="btn btn-danger btn-sm">Borrar</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

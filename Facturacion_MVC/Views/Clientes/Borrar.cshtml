@@ -1,0 +1,28 @@
+﻿@model Facturacion_MVC.Models.TBLCLIENTES
+@{
+    ViewBag.Title = "Borrar Cliente";
+    Layout = "~/Views/Shared/_LayoutFacturacion.cshtml";
+}
+<h2 class="mb-4">Borrar Cliente</h2>
+
+<div class="alert alert-warning">¿Estás seguro de eliminar este cliente?</div>
+
+<dl class="row">
+    <dt class="col-sm-2">Nombre</dt>
+    <dd class="col-sm-10">@Model.StrNombre</dd>
+    <dt class="col-sm-2">Documento</dt>
+    <dd class="col-sm-10">@Model.NumDocumento</dd>
+    <dt class="col-sm-2">Teléfono</dt>
+    <dd class="col-sm-10">@Model.StrTelefono</dd>
+    <dt class="col-sm-2">Correo</dt>
+    <dd class="col-sm-10">@Model.StrEmail</dd>
+</dl>
+
+@using (Html.BeginForm("Borrar", "Clientes", FormMethod.Post))
+{
+    @Html.AntiForgeryToken()
+    @Html.HiddenFor(m => m.IdCliente)
+    <button type="submit" class="btn btn-danger">Confirmar borrado</button>
+    <a href="~/Clientes/Index" class="btn btn-secondary">Cancelar</a>
+}
+

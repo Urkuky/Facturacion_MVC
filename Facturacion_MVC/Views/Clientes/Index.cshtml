@@ -1,0 +1,39 @@
+﻿
+@model IEnumerable<Facturacion_MVC.Models.TBLCLIENTES>
+@{
+    ViewBag.Title = "Clientes";
+    Layout = "~/Views/Shared/_LayoutFacturacion.cshtml";
+}
+
+<h2 class="mb-3">Administración de Clientes</h2>
+<div class="mb-3">
+    <a href="~/Clientes/Nuevo" class="btn btn-primary">+ Nuevo</a>
+</div>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Nombre</th>
+            <th>Documento</th>
+            <th>Teléfono</th>
+            <th>Correo</th>
+            <th style="width: 180px;">Acciones</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var c in Model)
+        {
+            <tr>
+                <td>@c.StrNombre</td>
+                <td>@c.NumDocumento</td>
+                <td>@c.StrTelefono</td>
+                <td>@c.StrEmail</td>
+                <td>
+                    <a href="~/Clientes/Editar/@c.IdCliente" class="btn btn-info btn-sm">Editar</a>
+                    <a href="~/Clientes/Borrar/@c.IdCliente" class="btn btn-danger btn-sm">Borrar</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
